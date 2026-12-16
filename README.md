@@ -1,21 +1,35 @@
 # J-Audio Studio
 
-Interactive browser-based virtual keyboard and beat-pad studio built with React, Vite and Web Audio API.
+Interactive browser-based virtual MIDI controller inspired by compact 25-key MPK-style keyboards.
 
 ## Run in GitHub Codespaces
 
-1. Open this repository and switch to the `feature/akai-mpk-simulator` branch.
-2. Create a Codespace on that branch.
-3. Wait for the automatic `npm install` setup to finish.
-4. In the Codespaces terminal, run:
+1. Open this repository on the `feature/akai-mpk-simulator` branch.
+2. Create or reopen a Codespace.
+3. In the terminal run:
 
 ```bash
-npm run dev
+git pull origin feature/akai-mpk-simulator
+npm install
+npm run dev -- --host 0.0.0.0
 ```
 
-5. Open the forwarded port **5173** from the Ports tab. The Codespaces configuration is set to open it in the browser automatically.
+4. Open forwarded port **5173** from the Ports tab.
 
-Vite listens on `0.0.0.0:5173`, which allows Codespaces port forwarding to reach the development server.
+## Audio
+
+- Sampled instruments are loaded on the first played note from the FluidR3 GM soundfont.
+- If the soundfont cannot be reached, the keyboard uses its local Web Audio synthesizer fallback.
+- The browser needs an internet connection to download instrument samples the first time.
+
+## Features
+
+- 25 playable piano keys with mouse, touch and computer-keyboard input
+- Sampled acoustic piano, electric piano, synth, bass and nylon guitar presets
+- Eight drum pads with A/B banks
+- Octave, tempo, metronome, master level, filter, attack and release controls
+- Session recording, playback, clear and JSON export
+- Responsive desktop and mobile layout
 
 ## Run locally
 
@@ -30,13 +44,3 @@ npm run dev
 npm run build
 npm run preview
 ```
-
-## Features
-- 25 playable piano keys with mouse, touch and computer-keyboard input
-- Polyphonic synthesized voices and selectable instrument tones
-- Eight synthesized drum pads with A/B banks
-- Octave, tempo, master level, filter, attack and release controls
-- Session recording, playback, clear and JSON export
-- Responsive desktop and mobile layout
-
-Audio is generated locally in the browser. No backend or account is required.
