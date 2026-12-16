@@ -65,7 +65,7 @@ body{background:radial-gradient(ellipse at 50% -25%,#33363c 0,transparent 55%),#
 .akai-function-hit button:active{background:#e3263640}
 .akai-screen-hit{position:absolute;left:60%;top:7%;width:12%;height:11%;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;color:#d9f7a1;background:#101510;border-radius:2px;font:clamp(5px,.7vw,10px) 'DM Mono',monospace;pointer-events:none}
 .akai-screen-hit b{font-size:1em;max-width:95%;overflow:hidden;white-space:nowrap}.akai-screen-hit small{font-size:.8em}
-.akai-pad-hit-grid{position:absolute;left:11%;top:7%;width:44%;height:39%;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:7% 6%;padding:1.5%}
+.akai-pad-hit-grid{position:absolute;left:17%;top:7%;width:39%;height:39%;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr);gap:7% 6%;padding:1.5%}
 .akai-pad-hit-grid button{position:relative;border:1px solid transparent;border-radius:5px;background:transparent;color:transparent;cursor:pointer;min-width:0;min-height:0}
 .akai-pad-hit-grid button.hit,.akai-pad-hit-grid button:active{background:#e326363b;border-color:#e32636;box-shadow:inset 0 0 16px #e3263650}
 .akai-pad-hit-grid button span{position:absolute;opacity:0}
