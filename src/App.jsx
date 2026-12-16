@@ -17,6 +17,7 @@ export default function App(){
     const a=audio.current;if(a.ctx.state==='suspended')a.ctx.resume();return a
   },[])
   useEffect(()=>{if(audio.current){const a=audio.current;a.master.gain.setTargetAtTime(power?volume/100:0,a.ctx.currentTime,.03);a.filterNode.frequency.setTargetAtTime(300+filter*145,a.ctx.currentTime,.04)}},[volume,filter,power])
+  useEffect(()=>{if(!metronome)return;const id=setInterval(()=>{const {ctx}=engine(),o=ctx.createOscillator(),g=ctx.createGain(),now=ctx.currentTime;o.type='sine';o.frequency.value=1000;g.gain.setValueAtTime(.12,now);g.gain.exponentialRampToValueAtTime(.001,now+.045);o.connect(g);g.connect(audio.current.master);o.start(now);o.stop(now+.05)},60000/bpm);return()=>clearInterval(id)},[metronome,bpm,engine])
   const noteOn=useCallback((midi,vel=.82,rec=true)=>{
     if(voices.current.has(midi))return
     const {ctx,filterNode}=engine(),now=ctx.currentTime,osc=ctx.createOscillator(),osc2=ctx.createOscillator(),gain=ctx.createGain(),vf=ctx.createBiquadFilter()
